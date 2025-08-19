@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Nexus | Connect Ideas with Investors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#e6f0ff',
+                            100: '#cce0ff',
+                            200: '#99c2ff',
+                            300: '#66a3ff',
+                            400: '#3385ff',
+                            500: '#2e6cb2',
+                            600: '#265799',
+                            700: '#1f4780',
+                            800: '#173866',
+                            900: '#0f294d',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-reverse': 'float-reverse 5s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'float-reverse': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-gray-800">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <div
+                    class="w-10 h-10 rounded-full bg-gradient-to-r from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold text-xl">
+                    VL
+                </div>
+                <span class="text-xl font-bold text-primary-800">VentureLeap</span>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#" class="text-primary-600 font-medium hover:text-primary-800 transition">Home</a>
+                <a href="#" class="text-gray-600 hover:text-primary-800 transition">Ideas</a>
+                <a href="#" class="text-gray-600 hover:text-primary-800 transition">Build</a>
+                <a href="#" class="text-gray-600 hover:text-primary-800 transition">About</a>
+                <a href="#" class="text-gray-600 hover:text-primary-800 transition">Contact</a>
+            </nav>
+
+            <!-- Auth Buttons -->
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hidden md:block text-gray-600 hover:text-primary-800 transition">Sign In</a>
+                <a href="#"
+                    class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition shadow-md hover:shadow-lg">
+                    Get Started
+                </a>
+                <button class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full top-16 left-0">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col space-y-3">
+                <a href="#" class="text-primary-600 font-medium py-2">Home</a>
+                <a href="#" class="text-gray-600 hover:text-primary-800 py-2 transition">Ideas</a>
+                <a href="#" class="text-gray-600 hover:text-primary-800 py-2 transition">Build</a>
+                <a href="#" class="text-gray-600 hover:text-primary-800 py-2 transition">About</a>
+                <a href="#" class="text-gray-600 hover:text-primary-800 py-2 transition">Contact</a>
+                <div class="pt-4 border-t border-gray-100">
+                    <a href="#"
+                        class="block text-center bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition mb-2">Sign
+                        In</a>
+                    <a href="#"
+                        class="block text-center border border-primary-600 text-primary-600 hover:bg-primary-50 px-4 py-2 rounded-lg font-medium transition">Get
+                        Started</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg">
+        <div class="container mx-auto px-4 py-20 md:py-32">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-primary-900 leading-tight mb-6">
+                        Building Startups.<br>
+                        <span class="text-primary-600">Smarter. Faster.</span><br>
+                        Together.
+                    </h1>
+                    <p class="text-lg text-gray-700 mb-8 max-w-lg">
+                        Solve the biggest challenges founders face — with one modern platform connecting ideas with
+                        investors.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#"
+                            class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium text-center transition shadow-md hover:shadow-lg">
+                            Join as Founder
+                        </a>
+                        <a href="#"
+                            class="bg-white hover:bg-gray-50 text-primary-700 px-6 py-3 rounded-lg font-medium text-center border border-primary-200 transition shadow-sm hover:shadow-md">
+                            Join as Investor
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                            alt="Startup team collaborating" class="rounded-xl shadow-2xl w-full max-w-lg mx-auto">
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg w-40 animate-float">
+                            <div class="flex items-center space-x-2">
+                                <div class="bg-primary-100 p-2 rounded-full">
+                                    <i class="fas fa-lightbulb text-primary-600"></i>
+                                </div>
+                                <span class="text-sm font-medium">500+ Ideas</span>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute -top-6 -right-6 bg-white p-4 rounded-xl shadow-lg w-40 animate-float-reverse">
+                            <div class="flex items-center space-x-2">
+                                <div class="bg-primary-100 p-2 rounded-full">
+                                    <i class="fas fa-hand-holding-usd text-primary-600"></i>
+                                </div>
+                                <span class="text-sm font-medium">200+ Investors</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder's Roadblock Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary-900 mb-4">The Founder's Roadblock</h2>
+                <p class="text-lg text-gray-600">
+                    Every startup founder battles the same early-stage hurdles. We're here to change that.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Challenge 1 -->
+                <div class="bg-gray-50 rounded-xl p-6 card-hover">
+                    <div class="bg-primary-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-money-bill-wave text-primary-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary-900 mb-3">Raising Capital</h3>
+                    <p class="text-gray-600">
+                        Finding investors who believe in your vision and are ready to back your idea.
+                    </p>
+                </div>
+
+                <!-- Challenge 2 -->
+                <div class="bg-gray-50 rounded-xl p-6 card-hover">
+                    <div class="bg-primary-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-line text-primary-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary-900 mb-3">Knowing the Competition</h3>
+                    <p class="text-gray-600">
+                        Understanding where your idea stands in the global market landscape.
+                    </p>
+                </div>
+
+                <!-- Challenge 3 -->
+                <div class="bg-gray-50 rounded-xl p-6 card-hover">
+                    <div class="bg-primary-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-code text-primary-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary-900 mb-3">Creating the Product</h3>
+                    <p class="text-gray-600">
+                        Building a prototype without burning through your limited savings.
+                    </p>
+                </div>
+
+                <!-- Challenge 4 -->
+                <div class="bg-gray-50 rounded-xl p-6 card-hover">
+                    <div class="bg-primary-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-bullhorn text-primary-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary-900 mb-3">Marketing the Right Way</h3>
+                    <p class="text-gray-600">
+                        Getting visibility without wasting precious resources on ineffective strategies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Solution Section -->
+    <section class="py-20 bg-gradient-to-b from-white to-primary-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary-900 mb-4">Our Solution</h2>
+                <p class="text-lg text-gray-600">
+                    A complete startup ecosystem connecting startups, investors, VCs, and HNIs while ranking and
+                    validating ideas — giving clarity to founders and confidence to investors.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-xl p-6 shadow-md feature-card card-hover">
+                    <div class="bg-primary-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 feature-icon">
+                        <i class="fas fa-trophy text-primary-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary-900 mb-3">Ranked Ideas</h3>
+                    <p class="text-gray-600 mb-4">
+                        Know exactly where you stand. We use a decision-making test and global benchmarking to rank
+                        startup ideas from top to bottom.
+                    </p>
+                    <div class="bg-primary-50 rounded-lg p-4">
+                        <p class="text-sm text-primary-800">
+                            Founders get instant feedback. Investors get a curated list of high-potential startups.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-xl p-6 shadow-md feature-card card-hover">
+                    <div class="bg-primary-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 feature-icon">
+                        <i class="fas fa-fire text-primary-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary-900 mb-3">Trending Ideas</h3>
+                    <p class="text-gray-600 mb-4">
+                        Visibility attracts capital. Startups gain a trending badge based on community engagement and
+                        investor interest.
+                    </p>
+                    <div class="bg-primary-50 rounded-lg p-4">
+                        <p class="text-sm text-primary-800">
+                            Ensuring your idea gets noticed faster by the right investors.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-xl p-6 shadow-md feature-card card-hover">
+                    <div class="bg-primary-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 feature-icon">
+                        <i class="fas fa-robot text-primary-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary-900 mb-3">AI-Powered Insights</h3>
+                    <p class="text-gray-600 mb-4">
+                        Think like an investor before you pitch. Our AI evaluates your idea and lists competitors
+                        worldwide.
+                    </p>
+                    <div class="bg-primary-50 rounded-lg p-4">
+                        <p class="text-sm text-primary-800">
+                            Their stage, progress, and performance — all in one dashboard.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualizations -->
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-semibold text-primary-900">Top Ranked Ideas This Week</h4>
+                        <span class="text-sm text-primary-600">Updated daily</span>
+                    </div>
+                    <div class="space-y-4">
+                        <!-- Ranked Item 1 -->
+                        <div class="flex items-center p-3 bg-primary-50 rounded-lg">
+                            <div
+                                class="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold mr-4">
+                                1</div>
+                            <div class="flex-1">
+                                <h5 class="font-medium">AI-Powered Legal Assistant</h5>
+                                <p class="text-sm text-gray-600">Legal Tech • Seed Stage</p>
+                            </div>
+                            <div class="text-primary-600 font-medium">92/100</div>
+                        </div>
+
+                        <!-- Ranked Item 2 -->
+                        <div class="flex items-center p-3 bg-white rounded-lg border border-gray-100">
+                            <div
+                                class="w-8 h-8 rounded-full bg-primary-400 text-white flex items-center justify-center font-bold mr-4">
+                                2</div>
+                            <div class="flex-1">
+                                <h5 class="font-medium">Sustainable Packaging Solution</h5>
+                                <p class="text-sm text-gray-600">Clean Tech • Pre-Seed</p>
+                            </div>
+                            <div class="text-primary-600 font-medium">88/100</div>
+                        </div>
+
+                        <!-- Ranked Item 3 -->
+                        <div class="flex items-center p-3 bg-white rounded-lg border border-gray-100">
+                            <div
+                                class="w-8 h-8 rounded-full bg-primary-300 text-white flex items-center justify-center font-bold mr-4">
+                                3</div>
+                            <div class="flex-1">
+                                <h5 class="font-medium">Mental Health Chatbot</h5>
+                                <p class="text-sm text-gray-600">Health Tech • Series A</p>
+                            </div>
+                            <div class="text-primary-600 font-medium">85/100</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-semibold text-primary-900">Trending Now</h4>
+                        <span class="text-sm text-primary-600">Most investor interest</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Trending Item 1 -->
+                        <div class="bg-gradient-to-br from-primary-50 to-primary-100 p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-primary-200 flex items-center justify-center mr-2">
+                                    <i class="fas fa-bolt text-primary-700"></i>
+                                </div>
+                                <span
+                                    class="text-xs font-medium bg-primary-200 text-primary-800 px-2 py-1 rounded-full">TRENDING</span>
+                            </div>
+                            <h5 class="font-medium mb-1">VR Fitness Platform</h5>
+                            <p class="text-xs text-gray-600">15 investor requests</p>
+                        </div>
+
+                        <!-- Trending Item 2 -->
+                        <div class="bg-gradient-to-br from-primary-50 to-primary-100 p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-primary-200 flex items-center justify-center mr-2">
+                                    <i class="fas fa-bolt text-primary-700"></i>
+                                </div>
+                                <span
+                                    class="text-xs font-medium bg-primary-200 text-primary-800 px-2 py-1 rounded-full">TRENDING</span>
+                            </div>
+                            <h5 class="font-medium mb-1">Blockchain ID Verification</h5>
+                            <p class="text-xs text-gray-600">12 investor requests</p>
+                        </div>
+
+                        <!-- Trending Item 3 -->
+                        <div class="bg-gradient-to-br from-primary-50 to-primary-100 p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-primary-200 flex items-center justify-center mr-2">
+                                    <i class="fas fa-bolt text-primary-700"></i>
+                                </div>
+                                <span
+                                    class="text-xs font-medium bg-primary-200 text-primary-800 px-2 py-1 rounded-full">TRENDING</span>
+                            </div>
+                            <h5 class="font-medium mb-1">AI Content Moderation</h5>
+                            <p class="text-xs text-gray-600">10 investor requests</p>
+                        </div>
+
+                        <!-- Trending Item 4 -->
+                        <div class="bg-gradient-to-br from-primary-50 to-primary-100 p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-primary-200 flex items-center justify-center mr-2">
+                                    <i class="fas fa-bolt text-primary-700"></i>
+                                </div>
+                                <span
+                                    class="text-xs font-medium bg-primary-200 text-primary-800 px-2 py-1 rounded-full">TRENDING</span>
+                            </div>
+                            <h5 class="font-medium mb-1">Smart Kitchen Inventory</h5>
+                            <p class="text-xs text-gray-600">8 investor requests</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beyond Ideas Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary-900 mb-4">Beyond Ideas</h2>
+                <p class="text-lg text-gray-600">
+                    We help you turn your idea into reality and make sure it reaches the right audience.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="flex items-start mb-8">
+                        <div class="bg-primary-100 p-4 rounded-xl mr-6">
+                            <i class="fas fa-laptop-code text-primary-600 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-primary-900 mb-3">App / Prototype Development</h3>
+                            <p class="text-gray-600 mb-4">
+                                Investors rarely back just an idea. We help you build a working prototype or app to
+                                raise your chances of securing funding — cost-efficiently and quickly.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                                    <span>Connect with vetted development teams</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                                    <span>Fixed-price prototyping packages</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                                    <span>Technical validation from experts</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="bg-primary-100 p-4 rounded-xl mr-6">
+                            <i class="fas fa-chart-pie text-primary-600 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-primary-900 mb-3">Marketing Support</h3>
+                            <p class="text-gray-600 mb-4">
+                                Want to stand out? We craft unique and creative marketing strategies to position your
+                                startup where it matters most.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                                    <span>Go-to-market strategy development</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                                    <span>Investor pitch deck optimization</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+                                    <span>Targeted outreach to investors</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                        alt="Team working on project" class="rounded-xl shadow-xl w-full">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-lg max-w-xs">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-primary-100 p-3 rounded-full mr-3">
+                                <i class="fas fa-rocket text-primary-600"></i>
+                            </div>
+                            <h4 class="font-bold text-primary-900">From Idea to Launch</h4>
+                        </div>
+                        <p class="text-sm text-gray-600">
+                            Our comprehensive support system helps you navigate every stage of your startup journey.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Join Us Section -->
+    <section class="py-20 bg-gradient-to-b from-primary-50 to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary-900 mb-4">Why Join Us?</h2>
+                <p class="text-lg text-gray-600">
+                    A true ecosystem where innovation meets opportunity.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- For Founders -->
+                <div class="bg-white rounded-xl p-8 shadow-lg text-center card-hover">
+                    <div class="bg-primary-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-lightbulb text-primary-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-900 mb-4">For Founders</h3>
+                    <ul class="space-y-3 text-gray-600 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-500 mt-1 mr-2"></i>
+                            <span>Validate your idea with data</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-500 mt-1 mr-2"></i>
+                            <span>Build faster with our network</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-500 mt-1 mr-2"></i>
+                            <span>Pitch smarter with investor insights</span>
+                        </li>
+                    </ul>
+                    <a href="#"
+                        class="inline-block bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-lg font-medium transition">
+                        Join as Founder
+                    </a>
+                </div>
+
+                <!-- For Investors -->
+                <div class="bg-white rounded-xl p-8 shadow-lg text-center card-hover transform scale-105">
+                    <div class="bg-primary-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-hand-holding-usd text-primary-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-900 mb-4">For Investors</h3>
+                    <ul class="space-y-3 text-gray-600 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-500 mt-1 mr-2"></i>
+                            <span>Access ranked pipeline of vetted startups</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-500 mt-1 mr-2"></i>
+                            <span>Save time with our evaluation tools</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-500 mt-1 mr-2"></i>
+                            <span>Discover hidden gems early</span>
+                        </li>
+                    </ul>
+                    <a href="#"
+                        class="inline-block bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-lg font-medium transition">
+                        Join as Investor
+                    </a>
+                </div>
+
+                <!-- For Everyone -->
+                <div class="bg-white rounded-xl p-8 shadow-lg text-center card-hover">
+                    <div class="bg-primary-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-users text-primary-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-900 mb-4">For Everyone</h3>
+                    <ul class="space-y-3 text-gray-600 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-500 mt-1 mr-2"></i>
+                            <span>Connect with like-minded innovators</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-500 mt-1 mr-2"></i>
+                            <span>Learn from industry experts</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-500 mt-1 mr-2"></i>
+                            <span>Be part of the next big thing</span>
+                        </li>
+                    </ul>
+                    <a href="#"
+                        class="inline-block bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-lg font-medium transition">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div
+                class="bg-gradient-to-r from-primary-500 to-primary-700 rounded-2xl p-8 md:p-12 text-center text-white">
+                <h3 class="text-2xl md:text-3xl font-bold mb-4">Ready to see where your idea stands?</h3>
+                <p class="text-lg mb-8 max-w-2xl mx-auto opacity-90">
+                    Join our platform today. Build smarter. Raise faster. Win bigger.
+                </p>
+                <a href="#"
+                    class="inline-block bg-white hover:bg-gray-100 text-primary-700 px-8 py-3 rounded-lg font-bold text-lg transition shadow-lg hover:shadow-xl">
+                    Get Started Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary-800 font-bold text-xl">
+                            VL
+                        </div>
+                        <span class="text-xl font-bold">VentureLeap</span>
+                    </div>
+                    <p class="text-primary-200 mb-4">
+                        Connecting innovative ideas with the right investors to build the future together.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-primary-800 hover:bg-primary-700 flex items-center justify-center transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-primary-800 hover:bg-primary-700 flex items-center justify-center transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-primary-800 hover:bg-primary-700 flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-primary-800 hover:bg-primary-700 flex items-center justify-center transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">Ideas Section</a></li>
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">App Development</a></li>
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">Marketing Support</a></li>
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">Startup Guides</a></li>
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">Investor Handbook</a></li>
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-primary-200 hover:text-white transition">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary-300 mt-1 mr-3"></i>
+                            <span class="text-primary-200">305 J.K Tower, Wardhaman Nagar, Nagpur - 440008</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt text-primary-300 mt-1 mr-3"></i>
+                            <span class="text-primary-200"><a href="tel:+919834125026">+919834125026</a></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-primary-300 mt-1 mr-3"></i>
+                            <span class="text-primary-200"><a href="mailto:hello@ventureleap.com">hello@ventureleap.com</a></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-primary-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-primary-400 mb-4 md:mb-0">
+                        &copy; 2023 VentureLeap. All rights reserved.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-primary-400 hover:text-white transition">Privacy Policy</a>
+                        <a href="#" class="text-primary-400 hover:text-white transition">Terms of Service</a>
+                        <a href="#" class="text-primary-400 hover:text-white transition">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuButton = document.querySelector('button[class*="md:hidden"]');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', function () {
+                if (mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenu.classList.add('block');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('block');
+                }
+            });
+
+            // Simple animation observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeIn');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+
+</html>
